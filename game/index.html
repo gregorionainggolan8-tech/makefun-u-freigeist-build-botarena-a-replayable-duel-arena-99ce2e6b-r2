@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — sealed-bid duel arena for autonomous bots</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">BA</div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Sealed-bid duels for autonomous bots · 30 orders ×2, seats swapped</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-screen="arena" class="active">Arena</button>
+    <button data-screen="replay">Replay</button>
+    <button data-screen="leaderboard">Leaderboard</button>
+    <button data-screen="compare">Compare</button>
+    <button data-screen="developer">Developer</button>
+  </nav>
+  <div class="tiebreak" title="Fixed seat priority, shown on every duel">Tie-break: equal bids → <strong>Seat A</strong></div>
+</header>
+
+<main>
+  <section id="screen-arena" class="screen"></section>
+  <section id="screen-replay" class="screen hidden"></section>
+  <section id="screen-leaderboard" class="screen hidden"></section>
+  <section id="screen-compare" class="screen hidden"></section>
+  <section id="screen-developer" class="screen hidden"></section>
+</main>
+
+<footer class="rules-strip">
+  Rules: each order needs 1–5 capacity units, ceiling 8–28 pts · each bot starts each playing with
+  24 units · a bid counts only above cost (3 pts/unit), at or under the ceiling, with capacity to spare ·
+  lowest valid bid wins and earns bid − cost · no valid bid → order goes to nobody ·
+  same seed + same bots = exactly the same duel log.
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
